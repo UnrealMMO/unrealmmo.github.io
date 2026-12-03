@@ -15,7 +15,7 @@ if (
 export const metadata = {
   title: "Season Zero: Hollow Harvest · $15 Premium Pass",
   description:
-    "Explore 40 tiers of Hollow Harvest rewards, from pets and outfits to Coins and EXP. The premium pass is a one-time $15 USD purchase.",
+    "Earn cosmetics and titles on UnrealMMO’s 40-tier Hollow Harvest track. The optional $15 USD pass unlocks premium rewards for the tiers you reach through December 22, 2026.",
 };
 export default function SeasonPass() {
   return (
@@ -72,8 +72,9 @@ export default function SeasonPass() {
         <h2>Play. Earn XP. Unlock rewards.</h2>
         <div>
           <p>
-            Earn Season XP by training your skills—even at level 99. Each server
-            vote adds <strong>500 XP</strong>.
+            Earn Season XP by training your skills, even at level 99. Each
+            accepted server vote adds <strong>500 XP</strong>. Every 2,500
+            Season XP unlocks the next tier.
           </p>
           <p>Check your progress in Hearthstone → Season Zero.</p>
           <p className="reward-preview-note">
@@ -105,19 +106,20 @@ export default function SeasonPass() {
             <p className="season-kicker">
               <Crown size={18} /> PREMIUM PASS
             </p>
-            <h2>More looks to collect.</h2>
+            <h2>Hollow Harvest Premium Pass</h2>
             <div className="season-price">
               $15 <span>USD · One-time purchase</span>
             </div>
             <p>
-              Add 16 cosmetic rewards, including Regent outfits, Graveglass
-              tools, companions and titles.
+              Earn Regent outfits, Graveglass tool skins, companions and titles
+              at 16 milestones. This digital pass covers Season Zero for one
+              Minecraft account on UnrealMMO.
             </p>
             <ul>
-              <li>One XP track for both passes.</li>
+              <li>Keep your current tier when you upgrade.</li>
               <li>
-                Upgrade during the season to get the premium rewards you’ve
-                already earned.
+                Receive premium rewards for tiers you’ve reached. Keep playing
+                to earn the rest before the season ends.
               </li>
             </ul>
             {checkoutUrl ? (
@@ -132,6 +134,10 @@ export default function SeasonPass() {
             <p className="reward-preview-note">
               The regular pass is free, with Coins, XP Scrolls, Repair Notes,
               supplies and cosmetics.
+            </p>
+            <p className="reward-preview-note">
+              New checkouts close at 11:29 p.m. on December 22, 2026, New York
+              time. Finish payment and earn your last tiers before midnight.
             </p>
           </div>
         </div>
@@ -149,6 +155,11 @@ export default function SeasonPass() {
           ) : (
             <p>Season pass checkout is unavailable.</p>
           )}
+          <p>
+            For purchase or delivery help, email{" "}
+            <a href="mailto:support@smartify.ai">support@smartify.ai</a>.
+          </p>
+          <Link href="/privacy-policy/">Purchase privacy information</Link>
           <Link href="/skills/">Explore the skills →</Link>
         </div>
       </section>
