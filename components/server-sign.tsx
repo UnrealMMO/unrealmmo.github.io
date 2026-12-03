@@ -76,7 +76,7 @@ export function ServerSign({ compact = false }: { compact?: boolean }) {
         />
         <span>{address}</span>
       </button>
-      <p className="server-version">Minecraft 26.2</p>
+      <p className="server-version">Minecraft 26.3</p>
       <p
         className="server-copy-feedback"
         role="status"
