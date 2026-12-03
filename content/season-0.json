@@ -193,11 +193,11 @@
     {
       "tier": 20,
       "free": {
-        "reward": "harvest_warden_sword",
+        "reward": "hollow_regent_mantle",
         "count": 1
       },
       "premium": {
-        "reward": "hollow_regent_mantle",
+        "reward": "harvest_warden_sword",
         "count": 1
       }
     },
