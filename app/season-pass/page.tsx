@@ -1,10 +1,21 @@
 import Link from "next/link";
 import { ArrowDown, Crown, Sparkles } from "lucide-react";
 import { SeasonRoad } from "@/components/season-road";
+
+const checkoutOrigin = process.env.SEASON_CHECKOUT_ORIGIN;
+const checkoutUrl = checkoutOrigin ? new URL(checkoutOrigin) : null;
+if (
+  checkoutUrl &&
+  (checkoutUrl.protocol !== "https:" ||
+    checkoutUrl.href !== `${checkoutUrl.origin}/`)
+) {
+  throw new Error("SEASON_CHECKOUT_ORIGIN must be an HTTPS origin");
+}
+
 export const metadata = {
   title: "Season Zero: Hollow Harvest · $15 Premium Pass",
   description:
-    "Explore 40 tiers of Hollow Harvest rewards, from pets and outfits to Coins and EXP. Premium is $15. Coming soon.",
+    "Explore 40 tiers of Hollow Harvest rewards, from pets and outfits to Coins and EXP. The premium pass is a one-time $15 USD purchase.",
 };
 export default function SeasonPass() {
   return (
@@ -18,7 +29,7 @@ export default function SeasonPass() {
               <br />
               <em>Hollow Harvest</em>
             </h1>
-            <p className="season-kicker">October 28 – December 23, 2026</p>
+            <p className="season-kicker">October 28 – December 22, 2026</p>
             <p>Spooky companions. New outfits. Plenty to earn.</p>
             <span>Play your way through 40 reward tiers.</span>
             <a
@@ -66,8 +77,8 @@ export default function SeasonPass() {
           </p>
           <p>Check your progress in Hearthstone → Season Zero.</p>
           <p className="reward-preview-note">
-            Ends December 23 at midnight, New York time. Some rewards are still
-            rolling out.
+            Ends at the start of December 23, New York time. Some rewards are
+            still rolling out.
           </p>
         </div>
       </section>
@@ -96,7 +107,7 @@ export default function SeasonPass() {
             </p>
             <h2>More looks to collect.</h2>
             <div className="season-price">
-              $15 <span>USD · Season Zero Premium Pass</span>
+              $15 <span>USD · One-time purchase</span>
             </div>
             <p>
               Add 16 cosmetic rewards, including Regent outfits, Graveglass
@@ -109,26 +120,35 @@ export default function SeasonPass() {
                 already earned.
               </li>
             </ul>
-            <a className="season-button" href="#checkout-placeholder">
-              Premium · Coming soon
-            </a>
+            {checkoutUrl ? (
+              <a className="season-button" href={checkoutUrl.href}>
+                Buy Premium Pass
+              </a>
+            ) : (
+              <a className="season-button" href="#checkout-status">
+                Premium · Coming soon
+              </a>
+            )}
             <p className="reward-preview-note">
               The regular pass is free, with Coins, XP Scrolls, Repair Notes,
               supplies and cosmetics.
             </p>
           </div>
         </div>
-        <div className="wrap road-checkout" id="checkout-placeholder">
-          <p id="checkout-status">
-            Checkout is coming soon. No payments are taken here.
-          </p>
-          <a
-            className="season-text-link"
-            href="#checkout-status"
-            aria-describedby="checkout-status"
-          >
-            Checkout unavailable
-          </a>
+        <div className="wrap road-checkout" id="checkout-status">
+          {checkoutUrl ? (
+            <>
+              <p>
+                Run <code>/season checkout</code> in Minecraft to get your
+                checkout code.
+              </p>
+              <a className="season-text-link" href={checkoutUrl.href}>
+                View purchase history
+              </a>
+            </>
+          ) : (
+            <p>Season pass checkout is unavailable.</p>
+          )}
           <Link href="/skills/">Explore the skills →</Link>
         </div>
       </section>

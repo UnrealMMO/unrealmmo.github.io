@@ -37,11 +37,12 @@ test("Published gameplay totals match the reward schedule", () => {
   }
   assert.deepEqual([coins, xp, repairs, supplies], [920, 120000, 6, 11]);
 });
-test("Checkout placeholders stay local and cannot collect payment or fulfill premium", () => {
+test("Public season page only links to an explicitly configured HTTPS checkout", () => {
   const source = readFileSync("app/season-pass/page.tsx", "utf8");
-  assert.ok(source.includes('href="#checkout-placeholder"'));
   assert.ok(source.includes('href="#checkout-status"'));
-  assert.ok(source.includes("No payments are taken here"));
+  assert.ok(source.includes("process.env.SEASON_CHECKOUT_ORIGIN"));
+  assert.ok(source.includes('checkoutUrl.protocol !== "https:"'));
+  assert.ok(source.includes("Season pass checkout is unavailable."));
   assert.doesNotMatch(
     source,
     /https:\/\/.*stripe|<form|fetch\(|localStorage|sessionStorage|use server/,

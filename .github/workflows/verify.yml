@@ -19,6 +19,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
+        env:
+          SEASON_CHECKOUT_ORIGIN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SEASON_CHECKOUT_ORIGIN || '' }}
       - name: Package verified website
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
