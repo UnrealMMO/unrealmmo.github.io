@@ -111,6 +111,9 @@ export default function SeasonPass() {
               $15 <span>USD · One-time purchase</span>
             </div>
             <p>
+              Stripe shows applicable tax and the final price before you pay.
+            </p>
+            <p>
               Earn Regent outfits, Graveglass tool skins, companions and titles
               at 16 milestones. This digital pass covers Season Zero for one
               Minecraft account on UnrealMMO.
