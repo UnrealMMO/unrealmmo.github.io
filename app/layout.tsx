@@ -76,6 +76,7 @@ export default function RootLayout({
               <Link href="/skills/">Skills</Link>
               <Link href="/wiki/">Wiki</Link>
               <Link href="/about/">About & credits</Link>
+              <Link href="/store-terms/">Store terms and refunds</Link>
               <Link href="/privacy-policy/">Privacy policy</Link>
               <CookieSettingsButton />
             </nav>

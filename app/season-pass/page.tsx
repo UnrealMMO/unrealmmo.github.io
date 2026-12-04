@@ -122,6 +122,12 @@ export default function SeasonPass() {
                 to earn the rest before the season ends.
               </li>
             </ul>
+            <p className="reward-preview-note">
+              Full refunds are available for 48 hours after payment.{" "}
+              <Link href="/store-terms/#refunds">
+                Store terms and refund requests
+              </Link>
+            </p>
             {checkoutUrl ? (
               <a className="season-button" href={checkoutUrl.href}>
                 Buy Premium Pass
