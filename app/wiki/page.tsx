@@ -5,7 +5,7 @@ import { wikiCategories } from "@/content/wiki";
 export const metadata = {
   title: "Wiki",
   description:
-    "Build guides, settlement rules and custom crafting recipes for UnrealMMO.",
+    "Custom blocks, build guides, settlement rules and crafting recipes for UnrealMMO.",
   alternates: { canonical: "/wiki/" },
 };
 export default function WikiPage() {

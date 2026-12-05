@@ -1,7 +1,14 @@
 import { structures } from "./game";
+import { wikiBlocks, blockHref, blockImage } from "./wiki-blocks";
 import { wikiItems } from "./wiki-items";
 import { wikiCosmetics, cosmeticHref } from "./wiki-season";
 export const wikiCategories = [
+  {
+    id: "blocks",
+    name: "Blocks",
+    description: "Custom machines, moving platforms and settlement blocks.",
+    image: "/wiki/blocks/runic-fabricator.png",
+  },
   {
     id: "structures",
     name: "Structures",
@@ -37,6 +44,21 @@ export type WikiEntry = {
   image: string;
 };
 export const wikiEntries: WikiEntry[] = [
+  ...wikiBlocks.map((block) => ({
+    name: block.name,
+    description: block.description,
+    image: blockImage(block),
+    href: blockHref(block.id),
+    categories: (block.id === "gathering-stone"
+      ? ["blocks", "items"]
+      : ["blocks"]) as WikiCategory[],
+    keywords: [
+      block.keywords,
+      block.requirement,
+      ...block.steps,
+      ...(block.recipe?.cells ?? []),
+    ].join(" "),
+  })),
   ...structures.map((s) => ({
     name: s.name,
     image: `/wiki/structures/${s.id}.svg`,
@@ -75,22 +97,24 @@ export const wikiEntries: WikiEntry[] = [
     keywords:
       "horse saddle lead fence hay cauldron registration sign income coins",
   },
-  ...wikiItems.map((i) => ({
-    name: i.name,
-    image: `/wiki/items/${i.icon}.png`,
-    description: i.description,
-    href: `/wiki/items/${i.id}/`,
-    categories: ["items"] as WikiCategory[],
-    keywords: [
-      i.requirement,
-      i.obtain,
-      ...i.use,
-      ...(i.recipe?.cells.map((c) => c?.name) ?? []),
-      ...(i.variants?.map(
-        (v) => `${v.name} ${v.benefit} ${v.requirement ?? ""}`,
-      ) ?? []),
-    ].join(" "),
-  })),
+  ...wikiItems
+    .filter((i) => i.id !== "gathering-stone")
+    .map((i) => ({
+      name: i.name,
+      image: `/wiki/items/${i.icon}.png`,
+      description: i.description,
+      href: `/wiki/items/${i.id}/`,
+      categories: ["items"] as WikiCategory[],
+      keywords: [
+        i.requirement,
+        i.obtain,
+        ...i.use,
+        ...(i.recipe?.cells.map((c) => c?.name) ?? []),
+        ...(i.variants?.map(
+          (v) => `${v.name} ${v.benefit} ${v.requirement ?? ""}`,
+        ) ?? []),
+      ].join(" "),
+    })),
   ...wikiCosmetics.map((c) => ({
     name: c.name,
     description: c.type,

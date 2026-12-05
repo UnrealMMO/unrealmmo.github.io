@@ -39,6 +39,7 @@ Next.js 15 App Router, React 19, TypeScript, Tailwind CSS 4, Framer Motion, Radi
 - `content/trees.json`: eight ore-tree variants and shipped cycle defaults.
 - `content/provenance.json`: source revision and review date.
 - `content/wiki.ts`: the shared guide directory and search keywords.
+- `content/wiki-blocks.ts`: custom block recipes, controls and machine connections.
 - `content/wiki-items.ts`: custom recipes, item benefits, requirements and related guides.
 - `tests/fixtures/plugin-rules.json`: numeric reference produced by executing the private plugin's pure Java rules for all 693 skill levels. No Java source is included here.
 
@@ -61,10 +62,12 @@ See [verification](docs/VERIFICATION.md) and [asset provenance](docs/ASSETS.md).
 
 ## Wiki
 
-The Wiki lives at `/wiki/`, with Structures, Settlements, and Items & Crafting. Skills remain a separate handbook linked from the relevant guides. Legacy `/structures/` and `/settlements/` URLs render the shared guides with canonical Wiki URLs, preserving bookmarks and section anchors without relying on JavaScript redirects. The sitemap lists the canonical routes.
+The Wiki lives at `/wiki/`, with Blocks, Structures, Settlements, Items & Crafting, and Cosmetics. Skills remain a separate handbook linked from the relevant guides. Legacy `/structures/` and `/settlements/` URLs render the shared guides with canonical Wiki URLs, preserving bookmarks and section anchors without relying on JavaScript redirects. The sitemap lists the canonical routes.
 
 Recipe content was checked against UnrealSkills `skills-magic` (MagicPlugin, MagicRunes and Spell) and `skills-plugin/Journal` on 29 October 2026. Item denominations and eligibility were checked against `gifts-plugin/GiftPool`, `GiftsPlugin` and its default reward pool; vote Gift Boxes against `server-config/voting/VoteSites.yml`. Fire Staff requires Magic 25/Ember Bolt. Existing structure geometry and settlement guide content are reused, not re-authored.
 
 When adding a recipe, update the typed item catalogue, cross-link ingredients and confirm the recipe against the server implementation. Search entries are derived from that catalogue. `npm run verify` checks recipe contracts, search/category behavior, exported destinations and legacy canonicals.
+
+Block previews render the UnrealMMO pack’s machine, frame, board and pedestal models. The pedestal uses its in-game vanilla block textures.
 
 Wiki item artwork is sourced from the Minecraft Java 26.2 client and UnrealMMO resource pack, with hashes in `docs/wiki-icons.json`. Vanilla flat icons are copied unchanged; staffs, runes and the closed chest are rendered from their native geometry/textures. The rune icon uses the first animation frame. `scripts/export-wiki-icons.py` reproduces these exports with Pillow/numpy. Wiki consumables show their current in-game materials (gold nugget, enchanted book, paper and chest); Season Pass showcase art remains separate.

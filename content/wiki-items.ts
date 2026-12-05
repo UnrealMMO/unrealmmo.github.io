@@ -86,6 +86,10 @@ export const wikiItems: WikiItem[] = [
       "Bound Hearthstone Cores and drops with ownership or pickup restrictions are not collected. The stone works in loaded chunks. Your selected output direction and buffered items survive normal server restarts.",
     ],
     related: [
+      {
+        href: "/wiki/blocks/gathering-stone/",
+        label: "Gathering Stone block guide",
+      },
       { href: "/skills/construction/", label: "Construction unlocks" },
       { href: "/wiki/settlements/", label: "Territory and settlement guide" },
     ],

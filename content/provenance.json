@@ -9,6 +9,11 @@
   "settlements": "0.7.0",
   "balance": "Shipped defaults reviewed against the current plugin source; server remains in development.",
   "scope": "All seven skill guides, utility spell unlocks, cosmetic rewards, Ore Tree operating rules and Hearthstone command names reconciled. All 693 XP/passive-bonus rows executed from Java rules. Main-server reward plugin startup verified; authenticated gameplay and production scalability are not certified.",
+  "blocksReview": {
+    "reviewed": "2026-12-05",
+    "sourceCommit": "c8f2c873d3986d1dc459c6e6627a6224c9203694",
+    "scope": "Recipes, controls and usage checked against UnrealSkills automation, settlement and territory plugin source. Block icons use the UnrealMMO pack models."
+  },
   "historicalReviews": {
     "reviewed": "2026-10-20",
     "sourceCommit": "9e15479bc684d7d742a705f8851a18e4bb314bb5",

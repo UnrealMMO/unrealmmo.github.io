@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 const links = [
   ["/wiki/", "All guides"],
+  ["/wiki/blocks/", "Blocks"],
   ["/wiki/structures/", "Structures"],
   ["/wiki/settlements/", "Settlements"],
   ["/wiki/items/", "Items & Crafting"],

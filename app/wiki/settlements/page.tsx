@@ -37,6 +37,9 @@ export default function Settlements() {
               <Link className="text-link" href="/wiki/structures/hearthstone/">
                 Build your first Hearthstone ↗
               </Link>
+              <Link className="text-link" href="/wiki/blocks/notice-board/">
+                Set up a Notice Board ↗
+              </Link>
               <Link
                 className="text-link"
                 href="/wiki/structures/hearthstone/#membership"

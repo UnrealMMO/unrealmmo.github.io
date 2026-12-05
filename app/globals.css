@@ -5639,3 +5639,61 @@ tbody tr:nth-child(even) {
     will-change: auto;
   }
 }
+
+.wiki-category-blocks > img {
+  object-fit: contain;
+  background: radial-gradient(ellipse, #3a514b, #152d28);
+}
+.wiki-block-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-block: 24px 30px;
+}
+.wiki-block-intro p {
+  margin-top: 12px;
+}
+.wiki-block-intro img {
+  width: clamp(86px, 24vw, 180px);
+  height: auto;
+  flex-shrink: 0;
+}
+.wiki-block-recipe {
+  width: min(100%, 630px);
+  border-collapse: collapse;
+  margin-top: 16px;
+  table-layout: fixed;
+}
+.wiki-block-recipe th,
+.wiki-block-recipe td {
+  border: 1px solid var(--line);
+  padding: 10px 6px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.wiki-block-recipe th {
+  width: 20%;
+  background: #fff5;
+}
+.wiki-block-usage ol {
+  padding-inline-start: 24px;
+  list-style: decimal;
+  max-width: 74ch;
+}
+.wiki-block-usage li + li,
+.wiki-block-related li + li {
+  margin-top: 12px;
+}
+@media (max-width: 540px) {
+  .wiki-block-intro > div {
+    min-width: 0;
+  }
+  .wiki-block-intro h1 {
+    font-size: clamp(1.65rem, 8.3vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+  .wiki-block-intro img {
+    width: clamp(64px, 22vw, 112px);
+  }
+}
