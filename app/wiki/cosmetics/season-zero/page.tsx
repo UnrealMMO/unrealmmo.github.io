@@ -19,7 +19,7 @@ export default function SeasonCollection() {
           </Link>
           <h1>Season Zero</h1>
           <h2>Hollow Harvest</h2>
-          <p>October 28 – December 23, 2026</p>
+          <p>October 28, 2026 – January 31, 2027</p>
           <Link href="/season-pass/" className="text-link">
             See the full reward track ↗
           </Link>

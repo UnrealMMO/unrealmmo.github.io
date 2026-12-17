@@ -216,7 +216,7 @@ export default function Home() {
               <em>Hollow Harvest</em>
             </h2>
             <p className="harvest-promo-dates">
-              October 28 – December 23, 2026
+              October 28, 2026 – January 31, 2027
             </p>
             <p className="harvest-promo-description">
               Ghostly companions. Regal armor. One wicked pumpkin helmet. Play

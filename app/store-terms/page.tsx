@@ -48,8 +48,8 @@ export default function StoreTerms() {
           Season XP.
         </p>
         <p>
-          The season ends at midnight New York time at the start of December 23,
-          2026. New checkouts close at 11:29 p.m. on December 22. Complete
+          The season ends at midnight New York time at the start of February 1,
+          2027. New checkouts close at 11:29 p.m. on January 31, 2027. Complete
           payment before the season ends. See the{" "}
           <Link href="/season-pass/">reward track</Link> for each milestone.
         </p>

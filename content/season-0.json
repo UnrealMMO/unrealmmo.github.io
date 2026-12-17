@@ -4,7 +4,7 @@
   "window": {
     "zone": "America/New_York",
     "startInclusive": "2026-10-28T00:00:00-04:00",
-    "endExclusive": "2026-12-23T00:00:00-05:00",
+    "endExclusive": "2027-02-01T00:00:00-05:00",
     "initialDatesAreConfigurable": true
   },
   "price": {

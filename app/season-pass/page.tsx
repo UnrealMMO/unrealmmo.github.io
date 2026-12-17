@@ -15,7 +15,7 @@ if (
 export const metadata = {
   title: "Season Zero: Hollow Harvest · $15 Premium Pass",
   description:
-    "Earn cosmetics and titles on UnrealMMO’s 40-tier Hollow Harvest track. The optional $15 USD pass unlocks premium rewards for the tiers you reach through December 22, 2026.",
+    "Earn cosmetics and titles on UnrealMMO’s 40-tier Hollow Harvest track. The optional $15 USD pass unlocks premium rewards for the tiers you reach through January 31, 2027.",
 };
 export default function SeasonPass() {
   return (
@@ -29,7 +29,7 @@ export default function SeasonPass() {
               <br />
               <em>Hollow Harvest</em>
             </h1>
-            <p className="season-kicker">October 28 – December 22, 2026</p>
+            <p className="season-kicker">October 28, 2026 – January 31, 2027</p>
             <p>Spooky companions. New outfits. Plenty to earn.</p>
             <span>Play your way through 40 reward tiers.</span>
             <a
@@ -78,8 +78,8 @@ export default function SeasonPass() {
           </p>
           <p>Check your progress in Hearthstone → Season Zero.</p>
           <p className="reward-preview-note">
-            Ends at the start of December 23, New York time. Some rewards are
-            still rolling out.
+            Ends at the start of February 1, 2027, New York time. Some rewards
+            are still rolling out.
           </p>
         </div>
       </section>
@@ -145,7 +145,7 @@ export default function SeasonPass() {
               supplies and cosmetics.
             </p>
             <p className="reward-preview-note">
-              New checkouts close at 11:29 p.m. on December 22, 2026, New York
+              New checkouts close at 11:29 p.m. on January 31, 2027, New York
               time. Finish payment and earn your last tiers before midnight.
             </p>
           </div>
