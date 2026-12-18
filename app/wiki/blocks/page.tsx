@@ -1,3 +1,4 @@
+import { GuideCards } from "@/components/guide-cards";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/ui";
@@ -18,6 +19,9 @@ export default function BlocksPage() {
         description="Craft and connect machines, build moving platforms, or put up a board for your settlement."
       />
       <div className="wrap">
+        <a className="text-link build-jump" href="#ideas">
+          Browse build ideas ↓
+        </a>
         {Array.from(new Set(wikiBlocks.map((block) => block.group))).map(
           (group) => (
             <section className="wiki-item-group" key={group}>
@@ -50,6 +54,10 @@ export default function BlocksPage() {
             </section>
           ),
         )}
+        <section id="ideas" className="wiki-item-group">
+          <h2>Build ideas</h2>
+          <GuideCards category="blocks" />
+        </section>
       </div>
     </div>
   );

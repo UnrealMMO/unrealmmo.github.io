@@ -16,7 +16,7 @@ export default function About() {
           when the server is ready.
         </p>
         <p>
-          Explore seven skills, eight ore trees and four Hearthstone stages.
+          Explore eight skills, eight ore trees and four Hearthstone stages.
           We’ll add guides as new features arrive.
         </p>
         <h2>Artwork & identity</h2>

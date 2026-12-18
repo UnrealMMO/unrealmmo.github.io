@@ -9,12 +9,21 @@ export type SkillId =
   | "woodcutting"
   | "fishing"
   | "magic"
+  | "dual-wield"
   | "construction";
 export type Trait = {
   level: number;
   name: string;
   description: string;
   structure?: string;
+  block?: string;
+  ability?: {
+    style: string;
+    icon: string;
+    key: string;
+    cost: number;
+    seconds: number;
+  };
 };
 export type Skill = Omit<(typeof definitions)[number], "id" | "traits"> & {
   id: SkillId;
@@ -42,6 +51,8 @@ export function bonuses(id: SkillId, level: number): Record<string, number> {
     (id === "sneak" ? sneakMilestones : milestones).filter((m) => m <= l)
       .length;
   switch (id) {
+    case "dual-wield":
+      return { "Offhand damage": l >= 55 ? 50 : l >= 2 ? 35 : 25 };
     case "magic":
       return {
         "Mana regeneration": Math.min(25, 5 * (1 + Math.floor(l / 20))),

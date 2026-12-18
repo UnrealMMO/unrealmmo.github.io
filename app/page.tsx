@@ -47,7 +47,7 @@ export default function Home() {
         <div className="wrap">
           <span>
             <Sparkles size={18} aria-hidden="true" />
-            <span className="feature-label">Seven skills to master.</span>
+            <span className="feature-label">Eight skills to master.</span>
           </span>
           <span>
             <Layers size={18} aria-hidden="true" />
@@ -96,7 +96,7 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              Train seven skills by playing. Each level brings new bonuses and
+              Train eight skills by playing. Each level brings new bonuses and
               abilities.
             </p>
           </Reveal>

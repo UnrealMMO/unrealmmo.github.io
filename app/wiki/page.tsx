@@ -13,7 +13,7 @@ export default function WikiPage() {
     <div className="parchment page-body wiki-home">
       <header className="wrap wiki-intro">
         <h1>Your field guide.</h1>
-        <p>Find a recipe, plan a build, make yourself at home.</p>
+        <p>Start your adventure, choose a weapon or plan your next build.</p>
       </header>
       <div className="wrap">
         <WikiSearch>
@@ -22,7 +22,7 @@ export default function WikiPage() {
               <Link
                 key={c.id}
                 className={`wiki-category wiki-category-${c.id}`}
-                href={`/wiki/${c.id}/`}
+                href={c.id === "skills" ? "/skills/" : `/wiki/${c.id}/`}
               >
                 <img src={c.image} alt="" width={600} height={340} />
                 <div>

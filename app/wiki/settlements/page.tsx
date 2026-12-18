@@ -19,6 +19,7 @@ export default function Settlements() {
       <div className="wrap settlement-layout">
         <nav className="settlement-nav" aria-label="Settlement structures">
           <a href="#getting-started">Getting started</a>
+          <a href="#levels">Settlement levels</a>
           <a href="#inn">Inn</a>
           <a href="#stable">Stable</a>
         </nav>
@@ -46,6 +47,59 @@ export default function Settlements() {
               >
                 Roles &amp; permissions ↗
               </Link>
+            </div>
+          </section>
+          <section id="levels" className="wiki-settlement-start">
+            <h2>Grow your settlement</h2>
+            <p>
+              Open Town Activity on the Notice Board to check your income. Each
+              hour, your best active Inn and Stable earn Coins for the owner and
+              10 settlement XP per tier. A second Inn can be a lovely place to
+              stay, but only the highest active tier of each building type
+              counts.
+            </p>
+            <p>
+              Build a{" "}
+              <Link className="text-link" href="/wiki/blocks/notice-board/">
+                Notice Board
+              </Link>{" "}
+              and work together. Bring supplies, gather in the named biome on an
+              expedition or hunt the listed mobs. The settlement earns XP when
+              you finish a request. Everyone who helped earns a share of the
+              Coins and skill XP based on their contribution.
+            </p>
+            <div className="table-scroll wiki-variants">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Settlement</th>
+                    <th>Total XP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(
+                    [
+                      ["Encampment", 0],
+                      ["Homestead", 250],
+                      ["Hamlet", 750],
+                      ["Village", 1750],
+                      ["Township", 3500],
+                      ["Borough", 6500],
+                      ["Town", 11000],
+                      ["Stronghold", 17500],
+                      ["Citadel", 26000],
+                      ["Renowned Settlement", 37500],
+                    ] as const
+                  ).map(([name, xp], i) => (
+                    <tr key={xp}>
+                      <th scope="row">{i + 1}</th>
+                      <td>{name}</td>
+                      <td>{xp.toLocaleString("en-US")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </section>
           <section id="inn" aria-labelledby="inn-title">

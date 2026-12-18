@@ -17,7 +17,7 @@ export function WikiSearch({ children }: { children: React.ReactNode }) {
         <input
           id="wiki-search"
           type="search"
-          placeholder="Search blocks, recipes, structures…"
+          placeholder="Search guides, abilities, recipes…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />

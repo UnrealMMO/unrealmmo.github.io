@@ -50,6 +50,13 @@ export default async function ItemPage({
             <WikiItemIcon icon={item.icon} />
           </div>
         </header>
+        {item.id === "treasure-chests" && (
+          <img
+            className="field-treasure"
+            src="/wiki/guides/treasure.webp"
+            alt="A closed treasure chest with gold trim and a green jewel on its clasp."
+          />
+        )}
         {item.recipe && (
           <section className="wiki-recipe-section">
             <div>
@@ -123,7 +130,10 @@ export default async function ItemPage({
               <tbody>
                 {item.variants.map((v) => (
                   <tr key={v.name}>
-                    <th scope="row">{v.name}</th>
+                    <th scope="row">
+                      {v.icon && <WikiItemIcon icon={v.icon} />}
+                      {v.name}
+                    </th>
                     <td>{v.benefit}</td>
                     {item.variants?.some((v) => v.requirement) && (
                       <td>{v.requirement}</td>

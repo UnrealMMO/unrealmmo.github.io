@@ -133,7 +133,7 @@ export const wikiBlocks: BlockGuide[] = [
     steps: [
       "Place it with the silver-blue intake facing you. For automation, run a Causeway into that face and another away from the violet square on the back. Both go at the machine’s height. You can also use it by hand without Causeways.",
       "Right-click with an empty hand to open the menu. As the owner, copy samples into the nine-slot pattern grid with items on your cursor. Right-click to clear a slot. The gold MAKES slot previews the result. Use ordinary ingredients in a shaped or shapeless vanilla recipe.",
-      "Put real ingredients in the cyan row or feed them into the intake. Collect finished items and recipe remainders, such as empty buckets, from the purple row or the outgoing Causeway.",
+      "Put real ingredients in the cyan In row or feed them into the intake. Collect finished items and recipe remainders, such as empty buckets, from the purple Out row or the outgoing Causeway.",
       "Use the comparator to choose Continuous or Pulse mode. Continuous crafts once per second when supplies and output space are available, and redstone pauses it. Pulse queues one craft when the signal turns on. Sneak-right-click with an empty hand to rotate when no output item is in flight.",
     ],
     keywords: "automatic crafting recipe redstone pulse crafter",
@@ -163,7 +163,7 @@ export const wikiBlocks: BlockGuide[] = [
     },
     steps: [
       "Place frames like ordinary blocks. Join their faces to make one platform. Frames touching only at an edge or corner move separately.",
-      "Right-click an empty frame with a decorative block to disguise it. The frame keeps its full-block collision and the decoration moves with it. Sneak-right-click with an empty hand to recover the decoration.",
+      "Right-click an empty frame with a decorative block to disguise it. Look for the corner marks. You can build against the disguised frame as usual. The decoration travels with it. Sneak-right-click with an empty hand to recover the decoration.",
       "Attach a Frame Motor and leave the travel path clear. In Survival, breaking a frame returns both the frame and its stored decoration.",
     ],
     keywords: "moving platform elevator lift disguise bronze",
@@ -190,8 +190,8 @@ export const wikiBlocks: BlockGuide[] = [
       ],
     },
     steps: [
-      "Place the motor against a Structural Frame so the motor’s contact face touches it. The arrow shows the direction of travel along that face. Put the motor on a side face for vertical travel or against the top or bottom for horizontal travel.",
-      "Right-click with an empty hand to rotate the arrow. Supply redstone power to move the frames one block per second while they remain in contact with the motor.",
+      "Place the motor on its own or next to a frame. It only moves frames touching its contact face. The arrow shows the direction of travel along that face. Put the motor on a side face for vertical travel or against the top or bottom for horizontal travel.",
+      "Use an empty hand to turn the arrow clockwise. Attach a lever or supply redstone power to move the frames one block per second while they remain in contact with the motor.",
       "Clear the path for the frames and their riders. Ordinary blocks, fluids and protected destinations stop movement. Keep the platform within 128 frames and a 64-block span on each axis.",
     ],
     keywords: "piston motor moving platform elevator lift redstone",

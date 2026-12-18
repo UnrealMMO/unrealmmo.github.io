@@ -1,8 +1,29 @@
-import { structures } from "./game";
+import { guides, guideHref } from "./guides";
+import { skills, structures } from "./game";
 import { wikiBlocks, blockHref, blockImage } from "./wiki-blocks";
 import { wikiItems } from "./wiki-items";
 import { wikiCosmetics, cosmeticHref } from "./wiki-season";
 export const wikiCategories = [
+  {
+    id: "getting-started",
+    name: "Getting Started",
+    description:
+      "Follow the tutorial from your first repair to the First Bell.",
+    image: "/wiki/guides/yard.webp",
+  },
+  {
+    id: "combat",
+    name: "Character & Combat",
+    description:
+      "Spend points, compare gear and learn how to survive a tough fight.",
+    image: "/wiki/guides/rack.webp",
+  },
+  {
+    id: "skills",
+    name: "Skills & Abilities",
+    description: "Choose a skill and see what you’ll unlock at each level.",
+    image: "/wiki/items/dual_wield.png",
+  },
   {
     id: "blocks",
     name: "Blocks",
@@ -18,7 +39,7 @@ export const wikiCategories = [
   {
     id: "settlements",
     name: "Settlements",
-    description: "Claim a home. Build Inns and Stables.",
+    description: "Claim a home, take requests and grow your settlement.",
     image: "/art/stable-exterior-v1.png",
   },
   {
@@ -44,6 +65,41 @@ export type WikiEntry = {
   image: string;
 };
 export const wikiEntries: WikiEntry[] = [
+  ...guides.map((g): WikiEntry => ({
+    name: g.name,
+    description: g.description,
+    href: guideHref(g),
+    categories: [g.category],
+    image: g.image,
+    keywords: [g.keywords, ...g.parts.map((p) => p.title + " " + p.text)].join(
+      " ",
+    ),
+  })),
+  ...skills.map((s): WikiEntry => ({
+    name: s.name,
+    description: s.description,
+    href: "/skills/" + s.id + "/",
+    categories:
+      s.id === "magic" || s.id === "dual-wield"
+        ? ["skills", "combat"]
+        : ["skills"],
+    image:
+      "/wiki/items/" + (s.id === "dual-wield" ? "dual_wield" : s.id) + ".png",
+    keywords: [
+      s.tagline,
+      ...s.traits.map((t) => t.name + " " + (t.ability?.style ?? "")),
+    ].join(" "),
+  })),
+  {
+    name: "Settlement levels",
+    description: "Earn Coins and help your settlement reach level 10.",
+    image: "/wiki/blocks/notice-board.png",
+    href: "/wiki/settlements/#levels",
+    categories: ["settlements"],
+    keywords:
+      "notice board requests inn stable XP coins hourly tier rewards progression",
+  },
+
   ...wikiBlocks.map((block) => ({
     name: block.name,
     description: block.description,
@@ -124,13 +180,16 @@ export const wikiEntries: WikiEntry[] = [
     keywords: `Season Zero Season 0 Hollow Harvest ${c.description} ${c.group}`,
   })),
 ];
+function normalize(text: string) {
+  return text.toLowerCase().replace(/[’'‘]/g, "").replaceAll("-", " ");
+}
 export function searchWiki(query: string, category: string = "all") {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
   return wikiEntries.filter(
     (e) =>
       (category === "all" || e.categories.includes(category as WikiCategory)) &&
       words.every((word) =>
-        `${e.name} ${e.description} ${e.keywords}`.toLowerCase().includes(word),
+        normalize(`${e.name} ${e.description} ${e.keywords}`).includes(word),
       ),
   );
 }

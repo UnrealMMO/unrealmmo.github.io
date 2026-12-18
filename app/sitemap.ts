@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { guides, guideHref } from "@/content/guides";
 import { skills, structures } from "@/content/game";
 import { wikiBlocks, blockHref } from "@/content/wiki-blocks";
 import { wikiItems } from "@/content/wiki-items";
@@ -11,6 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "skills/",
     "season-pass/",
     "wiki/",
+    "wiki/getting-started/",
+    "wiki/combat/",
+    ...guides.map((g) => guideHref(g).slice(1)),
     "wiki/blocks/",
     ...wikiBlocks.map((block) => blockHref(block.id).slice(1)),
     "wiki/structures/",

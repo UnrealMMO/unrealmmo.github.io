@@ -3,6 +3,7 @@ import type { SVGProps } from "react";
 // Original UnrealMMO emblems. Filled silhouettes remain readable at small sizes;
 // the dark inlays and pale bevels supply a consistent carved-metal finish.
 const emblems = {
+  dual: <image href="/wiki/items/dual_wield.png" width={128} height={128} />,
   wand: (
     <>
       <path d="m22 106 60-65 9 9-59 65Z" />

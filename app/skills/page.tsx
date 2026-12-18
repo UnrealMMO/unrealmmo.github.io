@@ -5,14 +5,14 @@ import { skills, traitsFor } from "@/content/game";
 export const metadata = {
   title: "Skills",
   description:
-    "Explore seven skills with 99 levels each: Sneak, Farming, Mining, Woodcutting, Fishing, Magic and Construction.",
+    "Explore eight skills with 99 levels each: Sneak, Farming, Mining, Woodcutting, Fishing, Magic Staff, Construction and Dual Wield.",
 };
 export default function Skills() {
   return (
     <div className="parchment page-body">
       <PageIntro
         title="Choose your path. Grow your possibilities."
-        description="Train seven skills as you play. See what each one unlocks on the way to level 99."
+        description="Train eight skills as you play. See what each one unlocks on the way to level 99."
       />
       <div className="wrap skill-index">
         {skills.map((s, i) => (
@@ -44,9 +44,8 @@ export default function Skills() {
       <div className="wrap handbook-note">
         <h3>Your skills</h3>
         <p>
-          Use <code>/skills</code> or the Skills button in the second row of
-          your Hearthstone menu. Check your progress and turn unlocked abilities
-          on or off. Balance may change before launch.
+          Use <code>/skills</code> or the Skills button in your Hearthstone
+          menu. Check your progress and turn unlocked abilities on or off.
         </p>
       </div>
     </div>

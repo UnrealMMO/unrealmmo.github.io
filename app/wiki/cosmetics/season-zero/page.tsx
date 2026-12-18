@@ -48,6 +48,26 @@ export default function SeasonCollection() {
             </div>
           </section>
         ))}
+        <section className="field-part wiki-collection-section">
+          <div>
+            <h2>Find your rewards</h2>
+            <p>
+              Open Season in the Hearthstone Core and find your tier. Hover over
+              a reward to check what’s inside. Training any of the eight skills,
+              including Dual Wield, earns Season XP even at skill level 99. XP
+              Scrolls only add skill XP.
+            </p>
+            <p>
+              Open Wardrobe from the main Hearthstone Core menu to wear the
+              looks you’ve unlocked.
+            </p>
+          </div>
+          <img
+            loading="lazy"
+            src="/wiki/guides/pass.webp"
+            alt="The Hollow Harvest reward track in the Season menu."
+          />
+        </section>
         <section id="useful-rewards" className="wiki-collection-section">
           <h2>Useful rewards</h2>
           <div className="wiki-results">

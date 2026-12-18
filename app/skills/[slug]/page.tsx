@@ -1,3 +1,4 @@
+import { AbilityCards } from "@/components/ability-cards";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { skills, traitsFor } from "@/content/game";
@@ -23,6 +24,7 @@ export default async function SkillPage({
   const { slug } = await params;
   const s = skills.find((s) => s.id === slug);
   if (!s) notFound();
+  const combat = s.id === "magic" || s.id === "dual-wield";
   return (
     <div className="parchment page-body">
       <header
@@ -44,6 +46,7 @@ export default async function SkillPage({
         </div>
         <nav className="anchor-nav" aria-label="On this skill page">
           <a href="#training">How to train</a>
+          {combat && <a href="#abilities">Abilities</a>}
           <a href="#traits">Signature traits</a>
           <a href="#progression">Unlocks & bonuses</a>
           <a href="#rules">Know before you go</a>
@@ -62,12 +65,26 @@ export default async function SkillPage({
           <aside className="command-panel">
             <h3>Make it yours</h3>
             <p>
-              {s.id === "sneak"
-                ? "Sneak abilities activate automatically when their conditions are met. Check your progress with /skills."
-                : s.id === "magic" || s.id === "construction"
-                  ? "Right-click a Magic Rune for spells. Check progress with /skills and choose titles and colors in Hearthstone."
-                  : "Turn on collection and mastery abilities in /skills or the Hearthstone Skills menu. They start switched off."}
+              {combat
+                ? "Open Abilities in the Skill Journal to arrange your four regular moves. Use the Hearthstone Core to move or hide the bar."
+                : s.id === "sneak"
+                  ? "Sneak abilities activate automatically when their conditions are met. Check your progress with /skills."
+                  : s.id === "construction"
+                    ? "Right-click a Magic Rune for spells. Check progress with /skills and choose titles and colors in Hearthstone."
+                    : "Turn on collection and mastery abilities in /skills or the Hearthstone Skills menu. They start switched off."}
             </p>
+            {combat && (
+              <img
+                className="field-journal"
+                src={
+                  s.id === "magic"
+                    ? "/wiki/guides/staff.webp"
+                    : "/wiki/guides/traits.webp"
+                }
+                loading="lazy"
+                alt={s.name + " unlocks in the Skill Journal"}
+              />
+            )}{" "}
             {s.id === "construction" && (
               <p>
                 <Link href="/wiki/items/gathering-stone/">
@@ -80,16 +97,22 @@ export default async function SkillPage({
             ))}
           </aside>
         </section>
+        {combat && <AbilityCards skill={s} />}
         <section className="trait-section" id="traits">
           <h2>New ways to play</h2>
           <div className="trait-grid">
             {traitsFor(s)
-              .filter((t) => t.level > 1)
+              .filter((t) => t.level > 1 && !t.ability)
               .map((t) => (
                 <article key={`${t.level}-${t.name}`} className="trait-card">
                   <span className="level-badge">LEVEL {t.level}</span>
                   <h3>{t.name}</h3>
                   <p>{t.description}</p>
+                  {t.block && (
+                    <Link href={"/wiki/blocks/" + t.block + "/"}>
+                      View the recipe ↗
+                    </Link>
+                  )}
                   {t.structure && (
                     <Link href={`/wiki/structures/${t.structure}/`}>
                       View the build guide ↗
@@ -107,7 +130,6 @@ export default async function SkillPage({
               <li key={r}>{r}</li>
             ))}
           </ul>
-          <p className="small-note">Balance may change before launch.</p>
         </section>
       </div>
     </div>

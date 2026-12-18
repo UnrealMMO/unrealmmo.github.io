@@ -481,7 +481,7 @@ p + p {
 }
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border: 1px solid #d6d8ad33;
 }
 .skill-card {
@@ -1902,7 +1902,7 @@ tbody tr:nth-child(even) {
     gap: 50px;
   }
   .skill-grid {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
   .skill-card {
     padding: 30px 16px 20px;
@@ -5695,5 +5695,164 @@ tbody tr:nth-child(even) {
   }
   .wiki-block-intro img {
     width: clamp(64px, 22vw, 112px);
+  }
+}
+
+/* Illustrated field guides */
+.wiki-category-skills > img {
+  object-fit: contain;
+  padding: 24px;
+  background: radial-gradient(ellipse, #345848, #122b23);
+}
+.wiki-item-art .field-thumb {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.field-guide .wiki-block-intro img {
+  max-width: 20%;
+  height: auto;
+}
+.field-guide section,
+.field-guide details {
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+}
+.field-guide summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #355747;
+}
+.field-guide details[open] summary {
+  margin-bottom: 18px;
+}
+.field-part {
+  display: flex;
+  gap: clamp(16px, 4vw, 48px);
+  align-items: center;
+}
+.field-part > div {
+  flex: 1;
+  max-width: 72ch;
+}
+.field-part h2,
+.field-guide > h2 {
+  margin-bottom: 12px;
+}
+.field-part p,
+.field-part li,
+.field-guide header p {
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+.field-part img {
+  width: 47%;
+  max-height: 440px;
+  object-fit: contain;
+  background: #152d28;
+  border: 3px double #927347;
+}
+.field-part ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.field-part li {
+  padding-left: 5px;
+  margin-top: 12px;
+}
+.field-part li::marker {
+  color: #78602b;
+  font-weight: 700;
+}
+.field-guide > h2 {
+  margin-top: 24px;
+}
+
+@media (max-width: 760px) {
+  .field-part {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .field-part img {
+    width: 100%;
+  }
+  .wiki-bar nav a {
+    white-space: normal;
+  }
+}
+.field-treasure {
+  width: min(100%, 540px);
+  border: 3px double #927347;
+  margin-block: 18px;
+}
+.field-abilities > h3 {
+  margin-block: 32px 16px;
+  font-size: 1.6rem;
+}
+.field-abilities .text-link {
+  font-size: 0.9rem;
+  margin-left: 12px;
+}
+.field-abilities header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.field-abilities header h3 {
+  margin: 5px 0 0;
+}
+.field-abilities header img {
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+.field-abilities p + p {
+  margin-top: 10px;
+}
+.wiki-mobile-links {
+  display: none;
+}
+.wiki-variants th .wiki-game-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-block;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.field-journal {
+  width: 155px;
+  margin: 18px auto 0;
+  display: block;
+}
+.build-jump {
+  margin-bottom: 30px;
+}
+#abilities,
+#ideas,
+#levels {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 760px) {
+  .wiki-desktop-links {
+    display: none;
+  }
+  .wiki-mobile-links {
+    display: block;
+    flex: 1;
+  }
+  .wiki-mobile-links summary {
+    cursor: pointer;
+    color: var(--gold);
+    padding: 6px 0;
+  }
+  .wiki-mobile-links nav {
+    margin-top: 8px;
+  }
+  .wiki-bar-inner {
+    align-items: flex-start;
+  }
+  .wiki-bar .wiki-wordmark {
+    display: block;
+    padding: 5px 0;
   }
 }

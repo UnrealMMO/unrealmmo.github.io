@@ -14,14 +14,14 @@ import {
 import { readFileSync } from "node:fs";
 const near = (a: number, b: number) =>
   assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`);
-test("complete monotonic XP curve and all 693 readable level entries", () => {
+test("complete monotonic XP curve and all 792 readable level entries", () => {
   assert.equal(xp.length, 99);
   assert.equal(xp[0], 0);
   assert.equal(xp[98], 1_000_000);
   assert.equal(xp[49], 40594);
   assert.equal(xp[74], 183678);
   for (let i = 1; i < 99; i++) assert.ok(xp[i] > xp[i - 1]);
-  assert.equal(skills.flatMap(levelRows).length, 693);
+  assert.equal(skills.flatMap(levelRows).length, 792);
   for (const s of skills) {
     const rows = levelRows(s);
     assert.equal(
@@ -35,7 +35,7 @@ test("complete monotonic XP curve and all 693 readable level entries", () => {
 });
 test("ordinary progression and milestone pauses match documented caps", () => {
   for (const s of skills.filter(
-    (s) => !["magic", "construction"].includes(s.id),
+    (s) => !["magic", "construction", "dual-wield"].includes(s.id),
   )) {
     for (const value of Object.values(bonuses(s.id, 1))) near(value, 0);
     assert.deepEqual(bonuses(s.id, 98), bonuses(s.id, 99));
@@ -252,13 +252,15 @@ test("new skill milestones display the correct units and caps", () => {
   assert.deepEqual(Object.values(bonuses("magic", 1)), [5, 0]);
   assert.deepEqual(Object.values(bonuses("magic", 99)), [25, 25]);
 });
-test("each skill has a unique mastery title in its progression", () => {
+test("each awarded mastery title is unique and appears in progression", () => {
   const { mastery } = JSON.parse(readFileSync("content/rewards.json", "utf8"));
   assert.equal(
     new Set(mastery.map((r: { title: string }) => r.title)).size,
-    skills.length,
+    mastery.length,
   );
-  for (const skill of skills) {
+  const titled = skills.filter((s) => s.id !== "dual-wield");
+  assert.equal(titled.length, mastery.length);
+  for (const skill of titled) {
     const reward = mastery.find((r: { skill: string }) => r.skill === skill.id);
     assert.ok(reward);
     assert.ok(

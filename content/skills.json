@@ -382,20 +382,19 @@
   },
   {
     "id": "magic",
-    "name": "Magic",
+    "name": "Magic Staff",
     "tagline": "Shape the elements.",
     "description": "Cast water and fire spells. Level up to improve mana regeneration, damage and healing.",
     "color": "#91b9e5",
     "icon": "wand",
     "training": [
-      "Use staff spells to damage enemy mobs.",
-      "Healing, utility spells, peaceful creatures, other players do not train Magic."
+      "Hit hostile mobs with a Fire Staff or Water Staff. Both staffs train the same skill.",
+      "Healing, utility spells and hits on players or peaceful creatures won’t earn Magic Staff XP."
     ],
     "rules": [
-      "Right-click a staff to cast. Sneak + swap hands changes spells; with an offhand staff, use sneak + right-click. Equip only one staff at a time.",
-      "Each cast uses one Magic Rune plus mana. Craft 1 flint and 1 lapis lazuli into 8 runes. Right-click a rune for the Spell Menu.",
-      "You have 100 mana. It starts refilling three seconds after casting. Leveling improves regeneration, damage, burns and healing—not spell duration or terrain effects.",
-      "Downpour needs no skill level: spend 1 rune to water exposed farmland and put out fires along a 20-block path. Wait 10 seconds between casts.",
+      "Every staff spell uses one Magic Rune. Ember Bolt and Water Bolt cost no Mana. Craft eight runes with one flint and one lapis lazuli.",
+      "Let your Mana refill between casts. Raise maximum Mana on your Character Sheet for stronger spells.",
+      "Use a Magic Rune to open the Spell Menu. Try Downpour to water exposed farmland and put out fires along a path. It costs one rune and has a ten-second wait.",
       "Mining, Woodcutting and Construction spells unlock through those skills. Protection and combat restrictions still apply."
     ],
     "commands": ["/skills"],
@@ -407,18 +406,56 @@
       },
       {
         "level": 1,
+        "name": "Ember Bolt",
+        "description": "Fire a bolt straight ahead. Lead a moving target by a step.",
+        "ability": {
+          "style": "Fire Staff",
+          "icon": "ember_bolt",
+          "key": "L-Click or R-Click",
+          "cost": 0,
+          "seconds": 1.5
+        }
+      },
+      {
+        "level": 1,
         "name": "Water Bolt",
-        "description": "Water Staff: a traveling bolt with a brief slow. 10 mana; 1.5-second shared cooldown."
+        "description": "Slow a target with a bolt of water. Use the extra time to line up another shot.",
+        "ability": {
+          "style": "Water Staff",
+          "icon": "water_bolt",
+          "key": "L-Click or R-Click",
+          "cost": 0,
+          "seconds": 1.5
+        }
       },
       {
         "level": 5,
         "name": "Tidal Surge",
-        "description": "Water Staff: a wave that slows, pushes and extinguishes. 30 mana; 10-second cooldown."
+        "description": "Push enemies away with a wave that slows them and puts out fires.",
+        "ability": {
+          "style": "Water Staff",
+          "icon": "tidal_surge",
+          "key": "Q",
+          "cost": 3072,
+          "seconds": 10
+        }
       },
       {
         "level": 10,
         "name": "Arcane Attunement",
         "description": "+5% mana regeneration and +5% spell damage and healing."
+      },
+      {
+        "level": 15,
+        "name": "Flame Dash",
+        "description": "Rush through enemies in a cloak of fire. Line up several targets to catch them in your trail.",
+        "ability": {
+          "style": "Fire Staff",
+          "icon": "flame_dash",
+          "key": "⇧ R-Click",
+          "cost": 2560,
+          "seconds": 10
+        }
       },
       {
         "level": 20,
@@ -428,22 +465,31 @@
       {
         "level": 20,
         "name": "Healing Spring",
-        "description": "Water Staff: a ten-second pool that heals players and peaceful creatures. 40 mana; 25-second cooldown."
-      },
-      {
-        "level": 25,
-        "name": "Whirlpool",
-        "description": "Water Staff: pull enemies into a pool for six seconds. 45 mana; 20-second cooldown."
-      },
-      {
-        "level": 25,
-        "name": "Ember Bolt",
-        "description": "Fire Staff: a traveling bolt of flame. 10 mana; 1.5-second shared cooldown."
+        "description": "Create a pool that heals players and peaceful creatures for ten seconds. Gather together before casting.",
+        "ability": {
+          "style": "Water Staff",
+          "icon": "healing_spring",
+          "key": "⇧ L-Click",
+          "cost": 4096,
+          "seconds": 25
+        }
       },
       {
         "level": 25,
         "name": "Featherbound",
         "description": "Spell Menu: 2 runes for a boosted jump or slow fall. Jump or start falling within three seconds; lasts until landing. 20-second cooldown."
+      },
+      {
+        "level": 25,
+        "name": "Whirlpool",
+        "description": "Pull enemies into a pool for six seconds. Use it to keep a group together.",
+        "ability": {
+          "style": "Water Staff",
+          "icon": "whirlpool",
+          "key": "F",
+          "cost": 4608,
+          "seconds": 20
+        }
       },
       {
         "level": 30,
@@ -453,7 +499,26 @@
       {
         "level": 30,
         "name": "Firestorm",
-        "description": "Fire Staff: rain fire over a targeted area. 45 mana; 15-second cooldown."
+        "description": "Rain fire on a patch of ground. Aim where the group will be when the flames land.",
+        "ability": {
+          "style": "Fire Staff",
+          "icon": "firestorm",
+          "key": "F",
+          "cost": 4608,
+          "seconds": 15
+        }
+      },
+      {
+        "level": 35,
+        "name": "Waterspout",
+        "description": "Rise up to eight blocks for ten seconds. Double-tap jump to come down early.",
+        "ability": {
+          "style": "Water Staff",
+          "icon": "waterspout",
+          "key": "⇧ R-Click",
+          "cost": 2560,
+          "seconds": 25
+        }
       },
       {
         "level": 40,
@@ -462,13 +527,20 @@
       },
       {
         "level": 40,
-        "name": "Inferno Nova",
-        "description": "Fire Staff: an expanding close-range blast with four seconds of burn. 35 mana; 12-second cooldown."
+        "name": "Superheat",
+        "description": "Spell Menu: 3 runes double one furnace, blast furnace, smoker or lit campfire’s speed for 30 seconds. 45-second cooldown."
       },
       {
         "level": 40,
-        "name": "Superheat",
-        "description": "Spell Menu: 3 runes double one furnace, blast furnace, smoker or lit campfire’s speed for 30 seconds. 45-second cooldown."
+        "name": "Inferno Nova",
+        "description": "Blast nearby enemies with an expanding ring of fire. Save it for when you’re surrounded.",
+        "ability": {
+          "style": "Fire Staff",
+          "icon": "inferno_nova",
+          "key": "⇧ L-Click",
+          "cost": 3584,
+          "seconds": 12
+        }
       },
       {
         "level": 50,
@@ -478,12 +550,43 @@
       {
         "level": 50,
         "name": "Flame Lance",
-        "description": "Fire Staff: charge 0.75 seconds to spear and carry up to three targets over 24 blocks. Can pin them to walls; burns for four seconds. 40 mana; 12-second cooldown."
+        "description": "Charge a fiery spear that carries up to three targets. Aim toward a wall to pin them.",
+        "ability": {
+          "style": "Fire Staff",
+          "icon": "flame_lance",
+          "key": "Q",
+          "cost": 4096,
+          "seconds": 12
+        }
       },
       {
         "level": 60,
         "name": "Arcane Attunement",
         "description": "+20% mana regeneration and +15% spell damage and healing."
+      },
+      {
+        "level": 60,
+        "name": "Black Hole",
+        "description": "Create a growing vortex that pulls enemies and loose blocks inward. Call it down in the middle of a group.",
+        "ability": {
+          "style": "Fire Staff",
+          "icon": "black_hole",
+          "key": "⇧ F",
+          "cost": 5632,
+          "seconds": 30
+        }
+      },
+      {
+        "level": 60,
+        "name": "Leviathan’s Wrath",
+        "description": "Summon the Leviathan for a bite and a sweeping splash. Aim at enemies standing close together.",
+        "ability": {
+          "style": "Water Staff",
+          "icon": "leviathan",
+          "key": "⇧ F",
+          "cost": 5632,
+          "seconds": 60
+        }
       },
       {
         "level": 70,
@@ -546,7 +649,8 @@
       {
         "level": 25,
         "name": "Gathering Stone",
-        "description": "Unlock its crafting recipe. Gradually collect same-layer drops within an 8-block radius, then eject them above or below the stone."
+        "description": "Unlock its crafting recipe. Gradually collect same-layer drops within an 8-block radius, then eject them above or below the stone.",
+        "block": "gathering-stone"
       },
       {
         "level": 30,
@@ -562,6 +666,24 @@
         "level": 30,
         "name": "Comforts of Home",
         "description": "Hunger and saturation drain 50% slower in your territory."
+      },
+      {
+        "level": 30,
+        "name": "Runic Causeway",
+        "description": "Carry loose items along a path.",
+        "block": "runic-causeway"
+      },
+      {
+        "level": 35,
+        "name": "Runic Sorter",
+        "description": "Send items to three different storage lines.",
+        "block": "runic-sorter"
+      },
+      {
+        "level": 40,
+        "name": "Runic Fabricator",
+        "description": "Save a recipe and craft it again as supplies arrive.",
+        "block": "runic-fabricator"
       },
       {
         "level": 45,
@@ -597,6 +719,147 @@
         "level": 99,
         "name": "Architect title",
         "description": "Choose the Architect title in Hearthstone → Titles."
+      }
+    ]
+  },
+  {
+    "id": "dual-wield",
+    "name": "Dual Wield",
+    "icon": "dual",
+    "color": "#88cf9e",
+    "tagline": "Find your rhythm.",
+    "description": "Pair swords, axes or Iron Daggers. Build Momentum with well-timed hits and spend it on a stronger move.",
+    "commands": ["/skills", "/stats"],
+    "training": [
+      "Select a weapon and press F to move it to your offhand. Select a second weapon. Mixed pairs work.",
+      "Land hits on hostile mobs. L-Click when your attack has recharged. Basic attacks cost no Stamina.",
+      "Fill the three diamonds with three well-timed hits. Your next regular ability gets an extra effect."
+    ],
+    "rules": [
+      "The green bar shows Stamina. Raise maximum Stamina on your Character Sheet to boost Weapon Power.",
+      "Momentum fades after six seconds without a hit. Swapping out of the pair clears it.",
+      "Both weapons wear down as you fight. A shield or empty hand returns you to ordinary controls."
+    ],
+    "traits": [
+      {
+        "level": 1,
+        "name": "Crosscut",
+        "description": "Cross two slashes in front of you. Aim for the center. With Momentum, a second wave reaches eight blocks.",
+        "ability": {
+          "style": "Dual Wield",
+          "icon": "crosscut",
+          "key": "Q",
+          "cost": 1536,
+          "seconds": 4
+        }
+      },
+      {
+        "level": 2,
+        "name": "Second Hand",
+        "description": "Your offhand now adds 35% of its Weapon Damage."
+      },
+      {
+        "level": 5,
+        "name": "Cyclone Break",
+        "description": "Knock enemies into walls for extra damage. With Momentum, pull them in first.",
+        "ability": {
+          "style": "Dual Wield",
+          "icon": "cyclone_break",
+          "key": "F",
+          "cost": 2048,
+          "seconds": 8
+        }
+      },
+      {
+        "level": 7,
+        "name": "Lightfoot",
+        "description": "Take less damage from falls."
+      },
+      {
+        "level": 10,
+        "name": "Viper’s Kiss",
+        "description": "Wound an enemy for eight seconds. Moving makes it bleed more. With Momentum, wound nearby enemies too.",
+        "ability": {
+          "style": "Dual Wield",
+          "icon": "vipers_kiss",
+          "key": "⇧ L-Click",
+          "cost": 1536,
+          "seconds": 10
+        }
+      },
+      {
+        "level": 12,
+        "name": "Weapon Affinity",
+        "description": "Swords add Weapon Damage, daggers improve critical chance and axes make bleeding stronger."
+      },
+      {
+        "level": 15,
+        "name": "Phantom Step",
+        "description": "Dash six blocks and leave an echo that strikes again. With Momentum, use it again within three seconds to return.",
+        "ability": {
+          "style": "Dual Wield",
+          "icon": "phantom_step",
+          "key": "⇧ R-Click",
+          "cost": 1536,
+          "seconds": 8
+        }
+      },
+      {
+        "level": 18,
+        "name": "Cornered Prey",
+        "description": "Deal more damage to enemies against walls."
+      },
+      {
+        "level": 23,
+        "name": "Open Wounds",
+        "description": "Hit a foe you’ve made bleed to recover Stamina."
+      },
+      {
+        "level": 28,
+        "name": "Surefooted",
+        "description": "Enemy blows push you back less."
+      },
+      {
+        "level": 33,
+        "name": "Outnumbered",
+        "description": "Gain Weapon Damage near three or more hostile mobs."
+      },
+      {
+        "level": 38,
+        "name": "Death’s Rhythm",
+        "description": "Gain one Momentum when you defeat a hostile mob."
+      },
+      {
+        "level": 43,
+        "name": "High Ground",
+        "description": "Attack from above for a better chance of a critical hit."
+      },
+      {
+        "level": 48,
+        "name": "Predator",
+        "description": "Sprint faster toward a nearby enemy below 40% health."
+      },
+      {
+        "level": 55,
+        "name": "Perfect Balance",
+        "description": "Your offhand now adds half its Weapon Damage."
+      },
+      {
+        "level": 60,
+        "name": "A Thousand Cuts",
+        "description": "Six spectral daggers circle you for eight seconds. Stay in melee reach and hit the enemy you want them to focus on. Move faster and use empowered moves for half the Stamina.",
+        "ability": {
+          "style": "Dual Wield",
+          "icon": "thousand_cuts",
+          "key": "⇧ F",
+          "cost": 5120,
+          "seconds": 60
+        }
+      },
+      {
+        "level": 60,
+        "name": "Unbroken Rhythm",
+        "description": "Momentum lasts ten seconds. An empowered kill can refill it once every eight seconds."
       }
     ]
   }

@@ -1,6 +1,24 @@
-// Actual Minecraft 26.2 textures and rendered resource-pack items.
-// Source hashes and rendering provenance: docs/wiki-icons.json.
+// Minecraft 26.2 and 26.3 textures and UnrealMMO resource-pack items.
 export const wikiItemIconNames = [
+  "hearthstone_core",
+  "apprentice_sword",
+  "apprentice_axe",
+  "dawnbronze_ingot",
+  "iron_nugget",
+  "gold_ingot",
+  "glowstone_dust",
+  "diamond",
+  "ender_pearl",
+  "prismarine_crystals",
+  "dragon_breath",
+  "ghast_tear",
+  "popped_chorus_fruit",
+  "chorus_flower",
+  "oak_log",
+  "character",
+  "iron_dagger",
+  "wizard_robe",
+  "treasure",
   "gathering_stone",
   "stone_bricks",
   "iron_ingot",
